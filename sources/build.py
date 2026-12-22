@@ -195,7 +195,7 @@ for n in order:
 fb.setupGlyf(gl)
 g_=fb.font['glyf'];fb.setupHorizontalMetrics({n:(round(G[n]['W']*SC),getattr(g_[n],'xMin',0) or 0) for n in order})
 fb.setupHorizontalHeader(ascent=2360,descent=-1040)
-fb.setupNameTable(dict(copyright='Copyright 2026 Atlanta',familyName=NAME,styleName=WT,uniqueFontIdentifier='1.000;NJMA;'+PS,fullName=NAME+' '+WT,psName=PS,version='Version 1.000',manufacturer='Atlanta',designer='Atlanta',description='Original Arabic Ruqaa and Latin display typeface written with a digital reed pen.',licenseDescription='This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org',licenseInfoURL='https://openfontlicense.org'))
+fb.setupNameTable(dict(copyright='Copyright 2026 The Najma Project Authors (https://github.com/L0st-code/Najma)',familyName=NAME,styleName=WT,uniqueFontIdentifier='1.000;NJMA;'+PS,fullName=NAME+' '+WT,psName=PS,version='Version 1.000',manufacturer='Atlanta',designer='Atlanta',description='Original Arabic Ruqaa and Latin display typeface written with a digital reed pen.',licenseDescription='This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org',licenseInfoURL='https://openfontlicense.org'))
 fb.setupOS2(sTypoAscender=2360,sTypoDescender=-1040,sTypoLineGap=0,usWinAscent=2520,usWinDescent=1120,usWeightClass=700 if WT=='Bold' else 400,achVendID='NJMA',sxHeight=round(latin.X*SC),sCapHeight=round(latin.CAP*SC),fsSelection=0x20 if WT=='Bold' else 0x40);fb.font['head'].macStyle=int(WT=='Bold');fb.setupPost(underlinePosition=-260,underlineThickness=130)
 addOpenTypeFeaturesFromString(fb.font,fea)
 from fontTools.ttLib import newTable

@@ -25,5 +25,5 @@ python3 build.py
 ```
 
 ## License
-Copyright 2026 Atlanta.  
+Copyright 2026 The Najma Project Authors (https://github.com/L0st-code/Najma).  
 Licensed under the **SIL Open Font License, Version 1.1**. See `OFL.txt` for details.

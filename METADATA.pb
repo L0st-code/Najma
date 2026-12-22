@@ -10,7 +10,7 @@ fonts {
   filename: "Najma-Regular.ttf"
   post_script_name: "Najma-Regular"
   full_name: "Najma Regular"
-  copyright: "Copyright 2026 Atlanta"
+  copyright: "Copyright 2026 The Najma Project Authors (https://github.com/L0st-code/Najma)"
 }
 fonts {
   name: "Najma"
@@ -19,7 +19,7 @@ fonts {
   filename: "Najma-Bold.ttf"
   post_script_name: "Najma-Bold"
   full_name: "Najma Bold"
-  copyright: "Copyright 2026 Atlanta"
+  copyright: "Copyright 2026 The Najma Project Authors (https://github.com/L0st-code/Najma)"
 }
 subsets: "arabic"
 subsets: "latin"
