@@ -1,0 +1,17 @@
+FONTLOG for the Najma fonts
+
+This file provides detailed information on the Najma Font Software.
+
+Basic Font Information
+----------------------
+Name: Najma (نجمة)
+Styles: Regular (400), Bold (700)
+Scripts: Arabic, Latin, Latin Extended-A
+License: SIL Open Font License, Version 1.1
+
+ChangeLog
+---------
+22 Dec 2026 - Version 1.000
+- Finalized Najma family naming, OpenType metadata, vendor ID (NJMA), and PANOSE values.
+- Released under SIL Open Font License 1.1 (no Reserved Font Name).
+- Packaged in Google Fonts-ready repository layout with TTF, WOFF2, and Python source scripts.
