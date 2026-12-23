@@ -16,3 +16,4 @@ ChangeLog
 - Finalized Najma family naming, OpenType metadata, project vendor ID (NJMA), and PANOSE values.
 - Released under SIL Open Font License 1.1 (no Reserved Font Name).
 - Packaged in a Google Fonts-ready repository layout with TTF, WOFF2, and Python source scripts.
+- Claude was used as an AI assistance tool during development. The design ideas and prompts were created by Atlanta.

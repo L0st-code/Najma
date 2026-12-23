@@ -2,7 +2,7 @@ import pickle,sys,itertools,uharfbuzz as hb,re
 from shapely import affinity as A
 from shapely.ops import unary_union
 F,order,fam=pickle.load(open('shapes-%s.pkl'%(sys.argv[1] if len(sys.argv)>1 else 'Bold'),'rb'))
-font=hb.Font(hb.Face(hb.Blob.from_file_path('out/FagrAtlanta-%s.ttf'%(sys.argv[1] if len(sys.argv)>1 else 'Bold'))))
+font=hb.Font(hb.Face(hb.Blob.from_file_path('out/Najma-%s.ttf'%(sys.argv[1] if len(sys.argv)>1 else 'Bold'))))
 D1=set('بنجخذزضظغف');D2=set('تيقة');D3=set('ثشپچڤ');HZ=set('أإآؤئ');NJ=set('اأإآدذرزوؤةىء')
 def shape(w):
     b=hb.Buffer();b.add_str(w);b.guess_segment_properties();hb.shape(font,b);x=0;out=[]
@@ -26,5 +26,10 @@ if __name__=='__main__':
                 if n!=e: bad.append((w,n,e))
                 elif m<18: tight.append((w,m))
     print('pairs bad',len(bad),bad[:70]);print('tight',len(tight),tight[:50])
-    W=re.search(r"words=set\('''(.*?)'''",open('/home/claude/font/col.py').read(),re.S)[1].split()
-    B=[(w,)+test(w) for w in sorted(set(W))];print('words',[(w,n,e,m) for w,n,e,m in B if n!=e or m<18])
+    from pathlib import Path
+    col=Path('sources/col.py')
+    if col.exists():
+        W=re.search(r"words=set\('''(.*?)'''",col.read_text(encoding='utf-8'),re.S)[1].split()
+        B=[(w,)+test(w) for w in sorted(set(W))];print('words',[(w,n,e,m) for w,n,e,m in B if n!=e or m<18])
+    else:
+        print('word-list check skipped: sources/col.py is not in this project')

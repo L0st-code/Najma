@@ -59,9 +59,14 @@ D=[(star(120,170,84,.56),240),(S(nd(96,AL+6,d=-78),nd(123,195,w=.91),nd(122,2,d=
 for i,(g,w) in enumerate(D): sym(0x660+i,'uni%04X'%(0x660+i),g,w)
 # ---- Latin, western figures, symbols, accents
 import latin,glyphsets
-from fontTools.agl import UV2AGL
+from pathlib import Path
+from fontTools.agl import UV2AGL,toUnicode
 LAT={**latin.lower(),**latin.upper(),**latin.digits()};LAT.update(latin.symbols(LAT))
-CORE=sorted(glyphsets.unicodes_per_glyphset('GF_Latin_Core'));AN={k:latin.anchors(k,g) for k,g in LAT.items() if (len(k)==1 or k in('dotlessi','dotlessj'))}
+CORE=set(glyphsets.unicodes_per_glyphset('GF_Latin_Core'))
+for glyph_name in (Path(__file__).resolve().parents[1]/'GF_Latin_Core.txt').read_text(encoding='utf-8').splitlines():
+    unicode_char=toUnicode(glyph_name.strip())
+    if len(unicode_char)==1: CORE.add(ord(unicode_char))
+CORE=sorted(CORE);AN={k:latin.anchors(k,g) for k,g in LAT.items() if (len(k)==1 or k in('dotlessi','dotlessj'))}
 COMP=latin.composites(LAT,CORE);NM={}
 for c in CORE:
     if c in cm or c in latin.CMB: continue

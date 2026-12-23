@@ -29,14 +29,13 @@ Available in two styles:
 
 ## Building From Source
 
-Run these commands from the project root directory using Python 3.13:
+On Windows, run `build.bat` from the project root. On macOS or Linux, run `bash build.sh`.
 
-```cmd
-py -3.13 sources\build.py Regular
-py -3.13 sources\build.py Bold
-```
+Both scripts build the Regular and Bold TTF and WOFF2 files and update `fonts/ttf/` and `fonts/webfonts/`.
 
-The generated TTF and WOFF2 files are saved in the `out/` directory.
+## AI Assistance
+
+Claude was used as an AI assistance tool during development. The design ideas and prompts were created by Atlanta.
 
 ## License
 
