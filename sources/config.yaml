@@ -1,0 +1,11 @@
+# Google Fonts Builder configuration for the static Najma styles.
+sources:
+  - Najma-Regular.ufo
+  - Najma-Bold.ufo
+
+familyName: Najma
+buildVariable: false
+buildOTF: false
+buildTTF: true
+buildWebfont: true
+removeOutlineOverlaps: false

@@ -179,6 +179,11 @@ for n,q in G.items():
         fea+=f"pos base {n} <anchor {round(tx)} {round(y1+44)}> mark @T <anchor {round(bx)} {round(min(y0,0)-44)}> mark @B;\n"
 fea+='} mark;\nfeature mkmk {'+' '.join(f"pos mark {n} <anchor 0 {round(F[n].bounds[3]+32)}> mark @T;" for n in mt)+'} mkmk;\n'
 fea+='table GDEF { GlyphClassDef ['+' '.join(n for n in G if 'mark' not in G[n] and 'lmark' not in G[n])+'],,['+' '.join(mt+mb+ml)+'],; } GDEF;\n'
+# Keep the feature source beside the editable UFO export so the standard
+# Google Fonts builder can reproduce the shaping rules.
+from pathlib import Path
+feature_source=Path(__file__).resolve().parent/f'Najma-{WT}.fea'
+feature_source.write_text(fea,encoding='utf-8')
 order=['.notdef','space']+[n for n in G if n not in('.notdef','space')]
 fb=FontBuilder(2000,isTTF=True);fb.setupGlyphOrder(order);fb.setupCharacterMap(cm);gl={};npt=0
 for n in order:
