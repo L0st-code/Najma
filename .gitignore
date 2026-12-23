@@ -1,0 +1,13 @@
+# Build outputs
+/out/
+
+# Generated shape data
+/shapes-*.pkl
+
+# Local backups
+/backup-*/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.bak
