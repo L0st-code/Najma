@@ -182,8 +182,7 @@ fea+='table GDEF { GlyphClassDef ['+' '.join(n for n in G if 'mark' not in G[n] 
 # Keep the feature source beside the editable UFO export so the standard
 # Google Fonts builder can reproduce the shaping rules.
 from pathlib import Path
-feature_source=Path(__file__).resolve().parent/f'Najma-{WT}.fea'
-feature_source.write_text(fea,encoding='utf-8')
+from defcon import Font as UFOFont
 order=['.notdef','space']+[n for n in G if n not in('.notdef','space')]
 fb=FontBuilder(2000,isTTF=True);fb.setupGlyphOrder(order);fb.setupCharacterMap(cm);gl={};npt=0
 for n in order:
@@ -203,6 +202,27 @@ for n in order:
             pn.closePath()
     gl[n]=t.glyph()
 fb.setupGlyf(gl)
+ufo=UFOFont()
+ufo.info.unitsPerEm=2000
+ufo.info.familyName=NAME
+ufo.info.styleName=WT
+ufo.info.fullName=NAME+' '+WT
+ufo.info.postscriptFontName=PS
+ufo.info.copyright='Copyright 2026 The Najma Project Authors (https://github.com/L0st-code/Najma)'
+ufo.info.openTypeOS2WeightClass=700 if WT=='Bold' else 400
+ufo.info.ascender=2360
+ufo.info.descender=-1040
+reverse_cmap={}
+for codepoint,glyph_name in cm.items(): reverse_cmap.setdefault(glyph_name,[]).append(codepoint)
+for n in order:
+    ug=ufo.newGlyph(n)
+    ug.width=round(G[n]['W']*SC)
+    ug.unicodes=reverse_cmap.get(n,[])
+    gl[n].draw(ug.getPen(),fb.font['glyf'])
+ufo.features.text=fea
+ufo_path=Path(__file__).resolve().parent/f'Najma-{WT}.ufo'
+ufo.save(ufo_path)
+print('Wrote source-derived',ufo_path.name,len(ufo),'glyphs')
 g_=fb.font['glyf'];fb.setupHorizontalMetrics({n:(round(G[n]['W']*SC),getattr(g_[n],'xMin',0) or 0) for n in order})
 fb.setupHorizontalHeader(ascent=2360,descent=-1040)
 fb.setupNameTable(dict(copyright='Copyright 2026 The Najma Project Authors (https://github.com/L0st-code/Najma)',familyName=NAME,styleName=WT,uniqueFontIdentifier='1.000;NJMA;'+PS,fullName=NAME+' '+WT,psName=PS,version='Version 1.000',manufacturer='Atlanta',designer='Atlanta',description='Original Arabic Ruqaa and Latin display typeface written with a digital reed pen.',licenseDescription='This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org',licenseInfoURL='https://openfontlicense.org'))

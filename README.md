@@ -20,7 +20,7 @@ Available in two styles:
 
 - `fonts/ttf/` — Installable TrueType fonts.
 - `fonts/webfonts/` — Webfont files.
-- `sources/` — Python source files and build scripts.
+- `sources/` — Python design sources, generated UFO interchange sources, and Google Fonts Builder config.
 - `documentation/` — Specimen and project documentation.
 - `OFL.txt` — SIL Open Font License 1.1.
 - `METADATA.pb` — Google Fonts family metadata.
@@ -29,9 +29,9 @@ Available in two styles:
 
 ## Building From Source
 
-On Windows, run `build.bat` from the project root. On macOS or Linux, run `bash build.sh`.
+Install the build tools once with `python -m pip install -r requirements.txt`. On Windows, run `build.bat` from the project root. On macOS or Linux, run `bash build.sh`.
 
-Both scripts build the Regular and Bold TTF and WOFF2 files and update `fonts/ttf/` and `fonts/webfonts/`.
+The Python files in `sources/` are the original design sources. The build scripts generate Regular and Bold UFO interchange sources from the Python design model, then run Google Fonts Builder to produce TTF and WOFF2 files in `fonts/ttf/` and `fonts/webfonts/`.
 
 ## AI Assistance
 

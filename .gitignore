@@ -11,3 +11,7 @@
 __pycache__/
 *.py[cod]
 *.bak
+venv/
+.venv/
+sources/build.ninja
+sources/.ninja_log
